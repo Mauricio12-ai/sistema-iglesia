@@ -1,0 +1,10 @@
+{
+  "name": "sistema-iglesia",
+  "private": true,
+  "description": "Sistema de Gestión y Seguimiento de Actividades Comunitarias de la Iglesia - Release 1",
+  "scripts": {
+    "build": "npm ci --prefix backend --omit=dev && npm ci --prefix frontend && npm run build --prefix frontend",
+    "start": "node backend/src/server.js"
+  },
+  "engines": { "node": ">=20" }
+}
