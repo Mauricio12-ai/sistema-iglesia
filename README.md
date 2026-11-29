@@ -103,3 +103,33 @@ El repositorio ya trae `render.yaml` y un `package.json` en la raíz con los com
 3. Render instala, compila el frontend y arranca el servidor. Al terminar da una dirección del tipo `https://sistema-iglesia.onrender.com`.
 
 En el plan gratuito el servicio se duerme tras 15 minutos sin uso (la primera visita tarda unos 50 segundos en despertar) y la base SQLite se reinicia con los datos de prueba cada vez que el servicio se reinicia o se vuelve a publicar. Para conservar datos reales hay que usar PostgreSQL (variables `DB_*`).
+
+## Modo demo y modo real
+
+El sistema tiene dos modos, que se eligen con la variable de entorno `MODO`:
+
+| | Modo demo (por defecto) | Modo real (`MODO=real`) |
+|---|---|---|
+| Al arrancar por primera vez | Carga datos de prueba (actividades, personas, usuarios `@iglesia.test`) | Arranca **vacío**: solo crea el primer administrador |
+| Cuentas | Las de prueba de la tabla de arriba | Solo la del administrador definido en `ADMIN_EMAIL` |
+| Para qué sirve | Presentaciones, pruebas y capacitación | Uso diario en la iglesia |
+
+### Pasar a uso real (en Render)
+
+1. **Crear una base de datos permanente.** Por ejemplo, en https://neon.tech (plan gratuito, no se borra): crear un proyecto y copiar la *connection string* (`postgresql://...`).
+   La base PostgreSQL gratuita de Render se elimina a los 30 días, por eso no se recomienda para datos reales.
+2. En Render → servicio → **Environment**, agregar:
+
+   | Variable | Valor |
+   |---|---|
+   | `MODO` | `real` |
+   | `DATABASE_URL` | la connection string del paso 1 |
+   | `ADMIN_NOMBRE` | nombre del administrador (ej. `Hno. Iván`) |
+   | `ADMIN_EMAIL` | su correo real |
+   | `ADMIN_PASSWORD` | una contraseña segura (mínimo 8 caracteres), que escribe el propio administrador |
+
+   Mantener `JWT_SECRET`, `NODE_ENV` y `NODE_VERSION`.
+3. **Manual Deploy → Deploy latest commit.** El log debe mostrar `Sistema iniciado vacío. Primer administrador: ...`.
+4. El administrador entra con su correo, crea las cuentas de los responsables y voluntarios en **Usuarios**, y desde ahí el sistema se llena con el uso.
+
+`ADMIN_*` solo se usa la primera vez (cuando no hay ningún usuario). Con `DATABASE_URL` los datos ya no se pierden al reiniciar o volver a publicar.

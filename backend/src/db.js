@@ -9,6 +9,18 @@ import { Sequelize } from 'sequelize';
 const dialect = process.env.DB_DIALECT || 'sqlite';
 
 function crearConexion() {
+  // Base de datos permanente en la nube (Render, Neon, Supabase...): basta con DATABASE_URL.
+  if (process.env.DATABASE_URL) {
+    const url = new URL(process.env.DATABASE_URL);
+    const ssl = process.env.DB_SSL === 'true' || url.searchParams.get('sslmode') === 'require';
+    url.searchParams.delete('sslmode'); // el SSL se configura abajo
+    url.searchParams.delete('channel_binding');
+    return new Sequelize(url.toString(), {
+      dialect: 'postgres',
+      logging: false,
+      dialectOptions: ssl ? { ssl: { require: true, rejectUnauthorized: false } } : {},
+    });
+  }
   if (dialect === 'postgres') {
     return new Sequelize(process.env.DB_NAME, process.env.DB_USER, process.env.DB_PASSWORD, {
       host: process.env.DB_HOST || 'localhost',
