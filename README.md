@@ -4,6 +4,11 @@ MVP del Release 1: sistema web responsive para registrar actividades comunitaria
 
 **Tecnologías:** React + Vite (frontend), Node.js + Express 5 + Sequelize (backend), SQLite por defecto (también funciona con PostgreSQL).
 
+## Sistema publicado
+
+- **Uso real:** https://sistema-iglesia-real.onrender.com (modo real, base PostgreSQL en Neon)
+- **Demo / capacitación:** https://sistema-iglesia-i00y.onrender.com (modo demo, datos de prueba)
+
 ## Cómo ejecutarlo
 
 Requisito: Node.js 20 o superior.
