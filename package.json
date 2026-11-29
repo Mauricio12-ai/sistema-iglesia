@@ -3,8 +3,10 @@
   "private": true,
   "description": "Sistema de Gestión y Seguimiento de Actividades Comunitarias de la Iglesia - Release 1",
   "scripts": {
-    "build": "npm ci --prefix backend --omit=dev && npm ci --prefix frontend --include=dev && npm run build --prefix frontend",
+    "build": "npm ci --prefix backend --omit=dev && (node -e \"require('./backend/node_modules/sqlite3')\" || npm rebuild sqlite3 --build-from-source --prefix backend) && npm ci --prefix frontend --include=dev && npm run build --prefix frontend",
     "start": "node backend/src/server.js"
   },
-  "engines": { "node": "22.x" }
+  "engines": {
+    "node": "22.x"
+  }
 }
